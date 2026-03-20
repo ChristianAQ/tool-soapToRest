@@ -2,7 +2,7 @@
 
 ## Descripción
 
-`restToSoap.js` convierte una descripción en JSON de una llamada REST-like en un payload SOAP básico.
+`restToSoap.js` convierte una descripción en JSON de una llamada REST en un payload SOAP básico.
 
 - No usa dependencias externas.
 - Funciona con Node.js nativo (`node`).
