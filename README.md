@@ -8,11 +8,15 @@
 - Funciona con Node.js nativo (`node`).
 - Ideal para scripts rápidos o prototipos donde necesitas reusar un payload SOAP.
 
+`api.js` proporciona una API REST que convierte solicitudes REST en cuerpos SOAP.
+
 ## Requisitos
 
 - Node.js 12+ (compatible con versiones modernas también)
 
 ## Uso
+
+### restToSoap.js (CLI)
 
 ```bash
 node restToSoap.js '<json-string>'
@@ -43,9 +47,32 @@ Salida:
 </soapenv:Envelope>
 ```
 
+### api.js (API REST)
+
+```bash
+node api.js [port]
+```
+
+Por defecto, el puerto es 3000.
+
+#### Endpoints
+
+- `GET /`: Información sobre la API
+- `POST /convert`: Convierte JSON a SOAP
+
+Envía una solicitud POST a `/convert` con el mismo JSON que en el CLI.
+
+Ejemplo con curl:
+
+```bash
+curl -X POST http://localhost:3000/convert \
+  -H "Content-Type: application/json" \
+  -d '{"endpoint":"GetCliente","namespace":"http://miempresa.com/soap","params":{"id":123,"nombre":"Maria"}}'
+```
+
 ## Detalles
 
-- `restToSoap.js` valida JSON y sale con error si hay parseo inválido.
+- Ambos scripts validan JSON y devuelven errores si hay parseo inválido.
 - Se escapan caracteres XML especiales en valores y nombres (`&, <, >, ", '`).
 
 ## Ejemplos
